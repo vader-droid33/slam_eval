@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slam-eval"
+version = "0.1.0"
+description = "CLI tool for benchmarking SLAM trajectory accuracy against ground truth"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Purujit Vijayvargiya" }
+]
+keywords = ["slam", "robotics", "localization", "evaluation", "lidar", "ros"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Robotics",
+]
+dependencies = [
+  "evo>=1.28",
+  "matplotlib>=3.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "black", "ruff"]
+
+[project.scripts]
+slam-eval = "slam_eval.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/vader-droid33/slam-eval"
+Issues = "https://github.com/vader-droid33/slam-eval/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["slam_eval*"]
+
+[tool.ruff]
+line-length = 100
