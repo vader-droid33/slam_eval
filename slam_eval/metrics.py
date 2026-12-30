@@ -73,6 +73,7 @@ class EvalResult:
     rpe_rotation: MetricResult
     aligned_positions: Optional[np.ndarray] = None   # (N, 3) after alignment
     gt_positions: Optional[np.ndarray] = None        # (N, 3)
+    delta: int = 1                                   # RPE step size in poses
 
     def summary(self) -> str:
         lines = [
@@ -88,10 +89,10 @@ class EvalResult:
             "APE (rotation):",
             str(self.ape_rotation),
             "",
-            "RPE (translation, delta=1):",
+            f"RPE (translation, delta={self.delta}):",
             str(self.rpe_translation),
             "",
-            "RPE (rotation, delta=1):",
+            f"RPE (rotation, delta={self.delta}):",
             str(self.rpe_rotation),
         ]
         return "\n".join(lines)
@@ -213,6 +214,7 @@ def compute_rpe(
 
     result.rpe_translation = _stats(np.array(rpe_trans), unit="m")
     result.rpe_rotation = _stats(np.array(rpe_rot), unit="deg")
+    result.delta = delta
     return result
 
 

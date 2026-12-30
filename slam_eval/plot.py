@@ -59,7 +59,7 @@ def plot_trajectories(
 
     # Panel 2: APE heatmap on path
     norm = Normalize(vmin=0, vmax=max(np.percentile(ape_errors, 95), 1e-6))
-    cmap = cm.get_cmap("plasma")
+    cmap = plt.get_cmap("plasma")
     for i in range(len(est) - 1):
         ax_heat.plot(est[i:i+2, 0], est[i:i+2, 1],
                      color=cmap(norm(ape_errors[i])), linewidth=2.0)
@@ -128,7 +128,7 @@ def plot_error_heatmap(
     _style_axes(ax)
 
     norm = Normalize(vmin=0, vmax=max(np.percentile(ape_errors, 95), 1e-6))
-    cmap = cm.get_cmap("plasma")
+    cmap = plt.get_cmap("plasma")
     for i in range(len(est) - 1):
         ax.plot(est[i:i+2, 0], est[i:i+2, 1],
                 color=cmap(norm(ape_errors[i])), linewidth=2.5)

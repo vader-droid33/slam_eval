@@ -10,7 +10,7 @@ readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 authors = [
-  { name = "Purujit Vijayvargiya" }
+  { name = "Purujit Vasuki" }
 ]
 keywords = ["slam", "robotics", "localization", "evaluation", "lidar", "ros"]
 classifiers = [
@@ -22,6 +22,7 @@ classifiers = [
 dependencies = [
   "evo>=1.28",
   "matplotlib>=3.5",
+  "numpy",
 ]
 
 [project.optional-dependencies]
@@ -31,8 +32,8 @@ dev = ["pytest", "black", "ruff"]
 slam-eval = "slam_eval.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/vader-droid33/slam-eval"
-Issues = "https://github.com/vader-droid33/slam-eval/issues"
+Homepage = "https://github.com/vader-droid33/slam_eval"
+Issues = "https://github.com/vader-droid33/slam_eval/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]

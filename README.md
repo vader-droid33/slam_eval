@@ -1,27 +1,31 @@
 # slam-eval
 
+[![CI](https://github.com/vader-droid33/slam_eval/actions/workflows/ci.yml/badge.svg)](https://github.com/vader-droid33/slam_eval/actions/workflows/ci.yml)
+
 A lightweight CLI tool and Python library for evaluating SLAM trajectory accuracy against ground truth.
 
 Computes **APE** (Absolute Pose Error) and **RPE** (Relative Pose Error) from TUM-format trajectory files, with clean publication-ready plots.
 
 ![slam-eval demo](docs/demo.png)
 
+*Synthetic example: a circle with added drift and noise, made by [`docs/make_demo.py`](docs/make_demo.py).*
+
 ---
 
 ## Installation
 
 ```bash
-pip install slam-eval
+pip install git+https://github.com/vader-droid33/slam_eval.git
 ```
 
 Or from source:
 ```bash
-git clone https://github.com/your-username/slam-eval
-cd slam-eval
+git clone https://github.com/vader-droid33/slam_eval.git
+cd slam_eval
 pip install -e .
 ```
 
-**Requirements:** Python ≥ 3.8, numpy, matplotlib, scipy — no ROS required.
+**Requirements:** Python ≥ 3.10, numpy, matplotlib, evo — no ROS required.
 
 ---
 
@@ -119,7 +123,7 @@ Lines starting with `#` are comments. Compatible with [evo](https://github.com/M
 
 ## Relation to evo
 
-[evo](https://github.com/MichaelGrupp/evo) is the standard tool for SLAM evaluation and slam-eval is not a replacement. slam-eval is for cases where you want a **single pip-installable dependency** with a clean Python API — no ROS, no system dependencies, easy to embed in your own evaluation pipeline.
+[evo](https://github.com/MichaelGrupp/evo) is the standard tool for SLAM evaluation and slam-eval is not a replacement. slam-eval is for cases where you want a small, pip-installable tool with a clean Python API — no ROS, no system dependencies, easy to embed in your own evaluation pipeline.
 
 ---
 
